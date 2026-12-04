@@ -68,8 +68,8 @@ via setup.py
 	$ sudo python3.5 ~/issueSHARK/setup.py install
 
 
-Container & SLURM Packaging (3.0.0)
-===================================
+Container & SLURM Packaging
+===========================
 
 Standalone Container
 --------------------
@@ -78,14 +78,14 @@ Standalone Container
 
 .. code-block:: bash
 
-	$ podman build -f Containerfile -t issueshark:3.0.0 .
+	$ podman build -f Containerfile -t issueshark:latest .
 
 Pass ``--build-arg PYCOSHARK_SPEC="git+https://github.com/<user>/pycoSHARK.git@<ref>"`` to override ``pycoSHARK`` during the build.
 
 serverSHARK / Apptainer Plugin
 ------------------------------
 
-For SLURM execution via **serverSHARK** (3.0.0+), build the plugin archive with:
+For SLURM execution via **serverSHARK**, build the plugin archive with:
 
 .. code-block:: bash
 
