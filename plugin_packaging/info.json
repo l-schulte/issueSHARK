@@ -27,6 +27,12 @@
 		}
 	],
     "description": "Plugin to collect data from issue tracking systems.",
+    "slurm": {
+        "queue": "short",
+        "cores_per_job": 2,
+        "time_limit": "01:00:00",
+        "mem": "8G"
+    },
     "requires": [],
     "arguments": [
         {
