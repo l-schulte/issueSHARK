@@ -1,7 +1,7 @@
 {
     "name": "issueSHARK",
     "author": "Fabian Trautsch",
-    "version": "2.0.6",
+    "version": "3.0.0",
     "plugin_type": "other",
     "linux_libraries": [
     ],
@@ -28,9 +28,9 @@
 	],
     "description": "Plugin to collect data from issue tracking systems.",
     "slurm": {
-        "queue": "short",
-        "cores_per_job": 2,
-        "time_limit": "01:00:00",
+        "queue": "general",
+        "cores_per_job": 1,
+        "time_limit": "06:00:00",
         "mem": "8G"
     },
     "requires": [],
