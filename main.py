@@ -76,6 +76,7 @@ def start():
         issueshark.start(cfg)
     except(KeyboardInterrupt, Exception) as e:
         logger.error(f"Program did not run successfully. Reason:{e}")
+        sys.exit(1)
 
 
 if __name__ == "__main__":
