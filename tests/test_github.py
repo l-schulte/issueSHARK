@@ -423,5 +423,26 @@ class GithubBackendTest(unittest.TestCase):
         mongo_issue = Issue.objects(external_id='6131').all()
         self.assertEqual(2, len(mongo_issue))
 
+    @mock.patch('issueshark.backends.github.GithubBackend._send_request')
+    @mock.patch('issueshark.backends.github.GithubBackend._get_people')
+    def test_store_comments_and_events_of_all_pages(self, mock_people, mock_request):
+        mock_people.return_value = ObjectId('5899f79cfc263613115e5ccb')
+        events = [dict(self.events_issue_6131[0], id=i) for i in range(101)]
+        comments = [dict(self.comments_issue_6131[0], id=i) for i in range(200)]
+        pages = {
+            'http://blub.de/6131/events?per_page=100&page=1': events[:100],
+            'http://blub.de/6131/events?per_page=100&page=2': events[100:],
+            'http://blub.de/6131/comments?per_page=100&page=1': comments[:100],
+            'http://blub.de/6131/comments?per_page=100&page=2': comments[100:],
+            'http://blub.de/6131/comments?per_page=100&page=3': [],
+        }
+        mock_request.side_effect = lambda url: pages[url]
 
+        gh_backend = GithubBackend(self.conf, self.issues_system_id, self.project_id, None)
+        mongo_issue = gh_backend.store_issue(self.issue_6131)
+        gh_backend._process_comments(mongo_issue)
+        gh_backend._process_events(mongo_issue)
+        gh_backend.save_issues()
 
+        self.assertEqual(101, IssueEvent.objects.count())
+        self.assertEqual(200, IssueComment.objects.count())

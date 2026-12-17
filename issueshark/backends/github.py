@@ -183,7 +183,7 @@ class GithubBackend(BaseBackend):
         """
         # Get all events to the corresponding issue
         target_url = '%s/%s/events' % (self.config.tracking_url, self.issue_id)
-        events = self._send_request(target_url)
+        events = self._get_all_pages(target_url)
 
         # Go through all events and create mongo objects from it
         events_to_store = []
@@ -262,7 +262,7 @@ class GithubBackend(BaseBackend):
         """
         # Get all the comments for the corresponding issue
         target_url = '%s/%s/comments' % (self.config.tracking_url, self.issue_id)
-        comments = self._send_request(target_url)
+        comments = self._get_all_pages(target_url)
 
         # Go through all comments
         for raw_comment in comments:
@@ -304,6 +304,21 @@ class GithubBackend(BaseBackend):
 
         issues = self._send_request(target_url)
         return issues
+
+    def _get_all_pages(self, url):
+        """
+        Gets all entries of a list from the github API, which returns at most 100 entries per request
+
+        :param url: url of the list
+        """
+        entries = []
+        page_number = 1
+        while True:
+            page = self._send_request('%s?per_page=100&page=%s' % (url, page_number))
+            entries.extend(page)
+            if len(page) < 100:
+                return entries
+            page_number += 1
 
     def _get_people(self, user_url):
         """
